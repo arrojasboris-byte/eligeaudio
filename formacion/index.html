@@ -570,6 +570,13 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 /* Gabinete: faldón pequeño */
 .snote{position:absolute;right:clamp(10px,1.6vw,28px);bottom:clamp(10px,2.4vh,28px);width:min(25%,440px);margin:0;background:#fff;border:1.5px solid var(--red);border-left:6px solid var(--red);padding:clamp(8px,1.5vh,16px) clamp(12px,1.2vw,20px);font-size:var(--f-body);line-height:1.4;color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.28)}
 @media (max-width:980px) and (orientation:portrait){.snote{position:static;width:auto;box-shadow:none;border-width:0;border-top:1px solid var(--line);border-left:6px solid var(--red)}}
+/* Título de bloque arriba */
+.stop{position:absolute;z-index:2;top:0;right:clamp(10px,1.6vw,28px);margin:0;background:#fff;border:1.5px solid var(--red);border-top:5px solid var(--red);padding:clamp(7px,1.3vh,14px) clamp(14px,1.5vw,26px);display:flex;flex-direction:column;gap:clamp(2px,.5vh,6px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.scene.full .stop .ttl{font-size:var(--f-lead)!important;white-space:nowrap}
+.scene.full .stop .where{color:var(--red);margin:0}
+@media (max-width:980px) and (orientation:portrait){.stop{position:static;box-shadow:none;border:0;border-top:5px solid var(--red);padding:10px 12px}.scene.full .stop .ttl{white-space:normal}}
+@media (max-height:480px) and (orientation:landscape){.stop{padding:5px 12px}.scene.full .stop .ttl{font-size:16px!important}}
+@media (min-width:981px),(orientation:landscape){.stop.mid{right:auto;left:50%;transform:translateX(-50%)}}
 /* Pie */
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(20px,4vw,64px);border-top:1px solid var(--line);background:#fff}
 .nav{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 0}
@@ -740,11 +747,10 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
   <section class="view" id="v-cuando" data-label="¿Cuándo hablar de Audio? › En la entrega" hidden>
     <div class="inner fullin">
       <article class="scene full">
+        <header class="stop mid"><p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p><p class="where">En la entrega</p></header>
         <img src="/formacion/img/entrega.jpg" alt="Anna entrega a un cliente su compra y una tarjeta roja de revisión auditiva gratis">
         <div class="scap"><b class="k">01</b><div>
-        <div class="sA"><p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p>
-        <p class="where">En la entrega</p>
-        <p class="ctx">En todas las entregas de gafas, LC y sol, entregaremos la tarjeta de Audio.</p></div>
+        <div class="sA"><p class="ctx">En todas las entregas de gafas, LC y sol, entregaremos la tarjeta de Audio.</p></div>
         <div class="sB"><blockquote class="pull">Pablo, como todos los clientes, tiene de regalo una revisión auditiva, para usted y sus familiares. ¿Qué día le viene mejor?</blockquote>
         <p class="ifno2"><b>Si dice que no:</b> «En otro momento entonces, así completamos su historial. Recuerde que, como la vista, es recomendable hacerlo cada año. Que tenga buen día.»</p></div>
         </div></div>
@@ -755,10 +761,10 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
   <section class="view" id="v-cuando2" data-label="¿Cuándo hablar de Audio? › En el gabinete" hidden>
     <div class="inner fullin">
       <article class="scene full right">
+        <header class="stop"><p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p><p class="where">En el gabinete de óptica</p></header>
         <img src="/formacion/img/gabinete.jpg" alt="Anna hace un test de audición rápido a una clienta con auriculares en el gabinete de optometría">
         <div class="scap"><b class="k">02</b><div>
-        <p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p>
-        <p class="where">En el gabinete de óptica<span>Junto al screening</span></p>
+        <p class="where"><span>Junto al screening</span></p>
         <blockquote class="pull">Mamen, por último, vamos a realizar un test de audición rápido para tenerlo en cuenta.</blockquote>
         </div></div>
       <p class="snote">No olvidemos que es coherente conocer el dato: tenemos gafas Magic Connect, Nuance…</p>
@@ -769,11 +775,10 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
   <section class="view" id="v-llamada" data-label="¿Cuándo hablar de Audio? › En la llamada de satisfacción" hidden>
     <div class="inner fullin">
       <article class="scene full duo">
+        <header class="stop"><p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p><p class="where">En la llamada de satisfacción</p></header>
         <img src="/formacion/img/llamada.jpg?v=3" alt="Sergio llama por teléfono desde la tienda, junto a Anna, a Mamen, que atiende sonriente en su casa">
         <div class="scap"><b class="k">03</b><div>
-        <div class="sA"><p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p>
-        <p class="where">En la llamada de satisfacción</p>
-        <p class="ctx">Un cliente contento te escucha: aprovecha la llamada y recuérdale su revisión auditiva de regalo.</p></div>
+        <div class="sA"><p class="ctx">Un cliente contento te escucha: aprovecha la llamada y recuérdale su revisión auditiva de regalo.</p></div>
         <div class="sB"><blockquote class="pull">Mamen, soy Sergio. ¿Qué tal con sus gafas?… Fenomenal, ahora a disfrutarlas. Recuerde que tiene de regalo una revisión auditiva. ¿Dejamos ya la cita y así completamos su informe?</blockquote>
         <p class="ifno2"><b>Si dice que no:</b> «Sin problema, más adelante lo completamos.»</p></div>
         </div></div>
