@@ -561,12 +561,16 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
   .scene.full.duo .ifno2{padding-top:4px}
 }
 @media (max-height:480px) and (orientation:landscape){
-  .inner.fullin:has(.duo){display:flex;flex-direction:column;justify-content:flex-start;overflow:visible}
-  .scene.full.duo{position:static;display:flex;flex-direction:column}
-  .scene.full.duo img{position:static;width:100%;height:auto;aspect-ratio:1079/608}
-  .scene.full.duo .scap{position:static;margin-top:8px}
-  .scene.full.duo .sA{border-left:0}
+  .inner.fullin{display:flex;flex-direction:column;justify-content:flex-start;overflow:visible}
+  .scene.full{position:static;display:flex;flex-direction:column}
+  .scene.full img,.scene.full.right img{position:static;width:100%;height:auto;aspect-ratio:16/9;object-position:50% 50%}
+  .scene.full .scap{position:static;width:auto;margin-top:8px;box-shadow:none}
+  .scene.full:not(.right) .scap{right:auto}
+  .scene.full .sA,.scene.full .sB{box-shadow:none!important}
+  .scene.full .sA{border-left:0}
+  .snote{position:static;width:auto;margin-top:8px;box-shadow:none}
 }
+
 /* Gabinete: faldón pequeño */
 .snote{position:absolute;right:clamp(10px,1.6vw,28px);bottom:clamp(10px,2.4vh,28px);width:min(25%,440px);margin:0;background:#fff;border:1.5px solid var(--red);border-left:6px solid var(--red);padding:clamp(8px,1.5vh,16px) clamp(12px,1.2vw,20px);font-size:var(--f-body);line-height:1.4;color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.28)}
 @media (max-width:980px) and (orientation:portrait){.snote{position:static;width:auto;box-shadow:none;border-width:0;border-top:1px solid var(--line);border-left:6px solid var(--red)}}
@@ -577,6 +581,12 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 @media (max-width:980px) and (orientation:portrait){.stop{position:static;box-shadow:none;border:0;border-top:5px solid var(--red);padding:10px 12px}.scene.full .stop .ttl{white-space:normal}}
 @media (max-height:480px) and (orientation:landscape){.stop{padding:5px 12px}.scene.full .stop .ttl{font-size:16px!important}}
 @media (min-width:981px),(orientation:landscape){.stop.mid{right:auto;left:50%;transform:translateX(-50%)}}
+@media (min-width:981px),(orientation:landscape) and (min-width:700px){
+  .stop,.stop.mid{position:fixed;z-index:7;top:9px;left:clamp(170px,15vw,290px);right:auto;transform:none;height:34px;flex-direction:row;align-items:center;gap:14px;background:none;border:0;border-left:4px solid var(--red);box-shadow:none;padding:0 0 0 14px}
+  .scene.full .stop .ttl{font-size:clamp(14px,1.45vw,24px)!important}
+  .scene.full .stop .where{padding-left:14px;border-left:1px solid var(--line)}
+}
+@media (orientation:landscape) and (max-width:980px){.stop,.stop.mid{gap:8px;padding-left:8px}.scene.full .stop .where{padding-left:8px;font-size:9px!important;letter-spacing:.08em!important}}
 /* Pie */
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(20px,4vw,64px);border-top:1px solid var(--line);background:#fff}
 .nav{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 0}
@@ -764,7 +774,7 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
         <header class="stop"><p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p><p class="where">En el gabinete de óptica</p></header>
         <img src="/formacion/img/gabinete.jpg" alt="Anna hace un test de audición rápido a una clienta con auriculares en el gabinete de optometría">
         <div class="scap"><b class="k">02</b><div>
-        <p class="where"><span>Junto al screening</span></p>
+        <p class="where"><span>Screening auditivo</span></p>
         <blockquote class="pull">Mamen, por último, vamos a realizar un test de audición rápido para tenerlo en cuenta.</blockquote>
         </div></div>
       <p class="snote">No olvidemos que es coherente conocer el dato: tenemos gafas Magic Connect, Nuance…</p>
