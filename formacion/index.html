@@ -539,16 +539,30 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 .gcap .back{color:var(--red);font-weight:800;white-space:nowrap}
 @media (max-width:760px){.guiah{grid-template-columns:1fr;row-gap:8px}.loop{justify-self:start;white-space:normal}}
 /* Llamada de adaptación */
-.inner.caso.call{grid-template-columns:1.75fr 1fr}
-.caso.call>img{aspect-ratio:1079/608}
-.callh{margin:0;font-size:var(--f-title);font-weight:800;letter-spacing:-.04em;line-height:1.05}
-.callh em{font-style:normal;color:var(--red)}
-.callctx,.callno{margin:0;font-size:var(--f-body);line-height:1.4;color:var(--ink)}
-.callno{border-top:1px solid var(--line);padding-top:clamp(6px,1.2vh,12px)}
-.callno b{color:var(--red);font-weight:700}
-.casotxt .callq{font-size:var(--f-lead)!important;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:0}
-.caso.call .casotxt{gap:clamp(8px,1.8vh,18px)}
-@media (max-width:980px) and (orientation:portrait){.inner.caso.call{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;padding:10px}.caso.call>img{max-height:none}}
+/* Llamada: imagen a pantalla completa con dos faldones */
+@media (min-width:981px),(orientation:landscape){
+  .scene.full.duo .scap{width:auto;right:clamp(10px,1.6vw,28px);background:none;border:0;box-shadow:none;align-items:stretch}
+  .scene.full.duo .scap>div{flex:1;display:flex;flex-direction:row;justify-content:space-between;align-items:stretch;gap:12px;padding:0;background:none}
+  .scene.full.duo .sA,.scene.full.duo .sB{display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,.9vh,10px);background:#fff;border:1.5px solid var(--red);padding:clamp(8px,1.6vh,18px) clamp(12px,1.3vw,22px);box-shadow:0 14px 40px rgba(0,0,0,.28);min-width:0}
+  .scene.full.duo .sA{width:33%;border-left:0}
+  .scene.full.duo .sB{width:40%}
+  .scene.full.duo .ifno2{border-top:1px solid var(--line);padding-top:clamp(5px,1vh,10px)}
+}
+@media (max-height:760px) and (min-height:481px){
+  .scene.full.duo img{object-position:50% 14%}
+  .scene.full.duo .scap{bottom:8px}
+  .scene.full.duo .sA{width:41%}
+  .scene.full.duo .sB{width:45%}
+  .scene.full.duo .sA,.scene.full.duo .sB{padding:6px 14px;gap:3px}
+  .scene.full.duo .ifno2{padding-top:4px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .inner.fullin:has(.duo){display:flex;flex-direction:column;justify-content:flex-start;overflow:visible}
+  .scene.full.duo{position:static;display:flex;flex-direction:column}
+  .scene.full.duo img{position:static;width:100%;height:auto;aspect-ratio:1079/608}
+  .scene.full.duo .scap{position:static;margin-top:8px}
+  .scene.full.duo .sA{border-left:0}
+}
 /* Pie */
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(20px,4vw,64px);border-top:1px solid var(--line);background:#fff}
 .nav{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 0}
@@ -654,19 +668,6 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
   </section>
 
   <!-- LLAMADA DE ADAPTACIÓN -->
-  <section class="view" id="v-llamada" data-label="¿Cuándo hablar de Audio? › En la llamada de adaptación" hidden>
-    <div class="inner caso call">
-      <img src="/formacion/img/llamada.jpg" alt="Sergio llama por teléfono desde la tienda, junto a Anna, a Mamen, que atiende sonriente en su casa">
-      <div class="casotxt">
-        <p class="label">¿Dónde y cuándo hablar de Audio?</p>
-        <h2 class="callh">En la llamada <em>de adaptación</em></h2>
-        <p class="callctx">Llamada de adaptación y satisfacción de progresivos: llamamos para conocer cómo se encuentra con su gafa nueva. Al finalizar, si todo va bien, recordamos la revisión auditiva de regalo, para él o para el familiar que lo necesite.</p>
-        <blockquote class="pull callq">Fenomenal, Mamen, ahora a disfrutarlas. Recuerda que tienes de regalo una revisión auditiva. ¿Dejamos ya la cita y así completamos tu informe?</blockquote>
-        <p class="callno"><b>Si dice que no:</b> «Sin problema, más adelante lo completamos.»</p>
-      </div>
-    </div>
-  </section>
-
   <!-- 2b SIMULADOR -->
   <section class="view" id="v-sim" data-label="Vamos al lío: simulador" hidden>
     <div class="inner simmag">
@@ -752,6 +753,21 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
         <p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p>
         <p class="where">En el gabinete de óptica<span>Junto al screening</span></p>
         <blockquote class="pull">Mamen, por último, vamos a hacer un test de audición rápido para incluirlo en su historial.</blockquote>
+        </div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="v-llamada" data-label="¿Cuándo hablar de Audio? › En la llamada de adaptación" hidden>
+    <div class="inner fullin">
+      <article class="scene full duo">
+        <img src="/formacion/img/llamada.jpg" alt="Sergio llama por teléfono desde la tienda, junto a Anna, a Mamen, que atiende sonriente en su casa">
+        <div class="scap"><b class="k">03</b><div>
+        <div class="sA"><p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p>
+        <p class="where">En la llamada de adaptación</p>
+        <p class="ctx">Llamada de adaptación y satisfacción de progresivos: llamamos para conocer cómo se encuentra con su gafa nueva. Al finalizar, si todo va bien, recordamos la revisión auditiva de regalo, para él o para el familiar que lo necesite.</p></div>
+        <div class="sB"><blockquote class="pull">Fenomenal, Mamen, ahora a disfrutarlas. Recuerda que tienes de regalo una revisión auditiva. ¿Dejamos ya la cita y así completamos tu informe?</blockquote>
+        <p class="ifno2"><b>Si dice que no:</b> «Sin problema, más adelante lo completamos.»</p></div>
         </div></div>
       </article>
     </div>
@@ -925,7 +941,7 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
   var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), llamada: document.getElementById('v-llamada'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), ask: document.getElementById('v-ask'), guia: document.getElementById('v-guia'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
   var subs = Array.prototype.slice.call(views.aux.querySelectorAll('.sub'));
   var subtabs = Array.prototype.slice.call(document.querySelectorAll('.subtab'));
-  var seq = [['home'],['cast'],['cuando'],['cuando2'],['caso'],['llamada'],['sim'],['basicos'],['conceptos'],['ask'],['guia'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
+  var seq = [['home'],['cast'],['cuando'],['cuando2'],['llamada'],['caso'],['sim'],['basicos'],['conceptos'],['ask'],['guia'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
   var cur = 0, userSlim = null;
   var pos = document.getElementById('pos'), prev = document.getElementById('prev'), next = document.getElementById('next');
   var abby = document.getElementById('abby'), abbyUrl = null;
@@ -953,7 +969,7 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
       subtabs.forEach(function(t, j){ t.setAttribute('aria-selected', j === s ? 'true' : 'false'); });
       views.aux.classList.add('nosub');
     }
-    var key = (v === 'ask' || v === 'guia') ? 'aux' : (v === 'sim' || v === 'basicos' || v === 'conceptos' || v === 'llamada') ? 'caso' : v === 'gracias' ? 'fin' : v === 'cuando2' ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
+    var key = (v === 'ask' || v === 'guia') ? 'aux' : (v === 'sim' || v === 'basicos' || v === 'conceptos') ? 'caso' : v === 'gracias' ? 'fin' : (v === 'cuando2' || v === 'llamada') ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
     var label = views[v].getAttribute('data-label');
     if (v === 'aux') label += ' › ' + subs[s].getAttribute('data-label');
     pos.textContent = label;
