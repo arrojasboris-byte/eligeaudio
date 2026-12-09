@@ -538,6 +538,17 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 .loop{margin:0;background:var(--red);color:#fff;font-weight:800;letter-spacing:-.02em;font-size:var(--f-item);padding:.4em .8em;line-height:1.1;white-space:nowrap}
 .gcap .back{color:var(--red);font-weight:800;white-space:nowrap}
 @media (max-width:760px){.guiah{grid-template-columns:1fr;row-gap:8px}.loop{justify-self:start;white-space:normal}}
+/* Llamada de adaptación */
+.inner.caso.call{grid-template-columns:1.75fr 1fr}
+.caso.call>img{aspect-ratio:1079/608}
+.callh{margin:0;font-size:var(--f-title);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.callh em{font-style:normal;color:var(--red)}
+.callctx,.callno{margin:0;font-size:var(--f-body);line-height:1.4;color:var(--ink)}
+.callno{border-top:1px solid var(--line);padding-top:clamp(6px,1.2vh,12px)}
+.callno b{color:var(--red);font-weight:700}
+.casotxt .callq{font-size:var(--f-lead)!important;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:0}
+.caso.call .casotxt{gap:clamp(8px,1.8vh,18px)}
+@media (max-width:980px) and (orientation:portrait){.inner.caso.call{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;padding:10px}.caso.call>img{max-height:none}}
 /* Pie */
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(20px,4vw,64px);border-top:1px solid var(--line);background:#fff}
 .nav{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 0}
@@ -638,6 +649,20 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
         <p class="label">Vamos al lío · La situación</p>
         <blockquote class="pull huge2">Mi madre sí que lo necesita. Cuéntame un poco: si quisiera unos buenos audífonos, ¿cuáles serían, qué tienen y cómo se pueden pagar?</blockquote>
         <p class="answer">Respóndele con Abby.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LLAMADA DE ADAPTACIÓN -->
+  <section class="view" id="v-llamada" data-label="¿Cuándo hablar de Audio? › En la llamada de adaptación" hidden>
+    <div class="inner caso call">
+      <img src="/formacion/img/llamada.jpg" alt="Sergio llama por teléfono desde la tienda, junto a Anna, a Mamen, que atiende sonriente en su casa">
+      <div class="casotxt">
+        <p class="label">¿Dónde y cuándo hablar de Audio?</p>
+        <h2 class="callh">En la llamada <em>de adaptación</em></h2>
+        <p class="callctx">Llamada de adaptación y satisfacción de progresivos: llamamos para conocer cómo se encuentra con su gafa nueva. Al finalizar, si todo va bien, recordamos la revisión auditiva de regalo, para él o para el familiar que lo necesite.</p>
+        <blockquote class="pull callq">Fenomenal, Mamen, ahora a disfrutarlas. Recuerda que tienes de regalo una revisión auditiva. ¿Dejamos ya la cita y así completamos tu informe?</blockquote>
+        <p class="callno"><b>Si dice que no:</b> «Sin problema, más adelante lo completamos.»</p>
       </div>
     </div>
   </section>
@@ -897,10 +922,10 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 
 <script>
 (function(){
-  var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), ask: document.getElementById('v-ask'), guia: document.getElementById('v-guia'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
+  var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), llamada: document.getElementById('v-llamada'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), ask: document.getElementById('v-ask'), guia: document.getElementById('v-guia'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
   var subs = Array.prototype.slice.call(views.aux.querySelectorAll('.sub'));
   var subtabs = Array.prototype.slice.call(document.querySelectorAll('.subtab'));
-  var seq = [['home'],['cast'],['cuando'],['cuando2'],['caso'],['sim'],['basicos'],['conceptos'],['ask'],['guia'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
+  var seq = [['home'],['cast'],['cuando'],['cuando2'],['caso'],['llamada'],['sim'],['basicos'],['conceptos'],['ask'],['guia'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
   var cur = 0, userSlim = null;
   var pos = document.getElementById('pos'), prev = document.getElementById('prev'), next = document.getElementById('next');
   var abby = document.getElementById('abby'), abbyUrl = null;
@@ -928,7 +953,7 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
       subtabs.forEach(function(t, j){ t.setAttribute('aria-selected', j === s ? 'true' : 'false'); });
       views.aux.classList.add('nosub');
     }
-    var key = (v === 'ask' || v === 'guia') ? 'aux' : (v === 'sim' || v === 'basicos' || v === 'conceptos') ? 'caso' : v === 'gracias' ? 'fin' : v === 'cuando2' ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
+    var key = (v === 'ask' || v === 'guia') ? 'aux' : (v === 'sim' || v === 'basicos' || v === 'conceptos' || v === 'llamada') ? 'caso' : v === 'gracias' ? 'fin' : v === 'cuando2' ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
     var label = views[v].getAttribute('data-label');
     if (v === 'aux') label += ' › ' + subs[s].getAttribute('data-label');
     pos.textContent = label;
