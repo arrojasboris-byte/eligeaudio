@@ -387,14 +387,14 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 @media (max-height:760px){
   .scene.full .pull{font-size:clamp(15px,2.9vh,21px)!important}
   .scene.full .scap>div{padding-top:8px;padding-bottom:8px}
-  .scene.full:not(.right) .scap{width:auto;right:clamp(10px,1.6vw,28px)}
-  .scene.full:not(.right) .scap>div{flex:1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:clamp(14px,2vw,30px);row-gap:4px;align-items:center}
-  .scene.full:not(.right) .ttl{grid-column:1;grid-row:1}
-  .scene.full:not(.right) .where{grid-column:1;grid-row:2}
-  .scene.full:not(.right) .ctx{grid-column:1;grid-row:3}
-  .scene.full:not(.right) .pull{grid-column:2;grid-row:1/span 2}
-  .scene.full:not(.right) .ifno2{grid-column:2;grid-row:3;border-top:0;padding-top:0}
+  .scene.full:not(.right) .scap{width:auto;right:clamp(10px,1.6vw,28px);background:none;border:0;box-shadow:none;align-items:stretch}
+  .scene.full:not(.right) .scap>div{flex:1;display:flex;flex-direction:row;justify-content:space-between;align-items:stretch;gap:12px;padding:0;background:none}
+  .scene.full:not(.right) .sA,.scene.full:not(.right) .sB{display:flex;flex-direction:column;justify-content:center;gap:4px;background:#fff;border:1.5px solid var(--red);padding:8px clamp(12px,1.3vw,20px);box-shadow:0 14px 40px rgba(0,0,0,.28);min-width:0}
+  .scene.full:not(.right) .sA{width:30%;border-left:0}
+  .scene.full:not(.right) .sB{width:38%}
+  .scene.full:not(.right) .ifno2{border-top:1px solid var(--line);padding-top:5px}
 }
+.sA,.sB{display:contents}
 /* Los 5 básicos */
 .inner.five{justify-content:center;align-items:stretch;gap:clamp(10px,3vh,34px);padding:clamp(12px,3vh,40px) clamp(18px,4vw,80px)}
 .five h2{font-size:clamp(44px,min(8vw,15vh),140px);font-weight:800;letter-spacing:-.05em;line-height:.92;margin:0}
@@ -709,11 +709,11 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
       <article class="scene full">
         <img src="/formacion/img/entrega.jpg" alt="Anna entrega a un cliente su compra y una tarjeta roja de revisión auditiva gratis">
         <div class="scap"><b class="k">01</b><div>
-        <p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p>
+        <div class="sA"><p class="ttl">¿Dónde y cuándo <em>hablar de Audio?</em></p>
         <p class="where">En la entrega</p>
-        <p class="ctx">En todas las entregas de gafas, LC y sol, entregaremos la tarjeta de Audio.</p>
-        <blockquote class="pull">Pablo, como todos los clientes, tiene de regalo una revisión auditiva, para usted y sus familiares. ¿Qué día le viene mejor?</blockquote>
-        <p class="ifno2"><b>Si dice que no:</b> «En otro momento entonces, así completamos su historial. Recuerde que, como la vista, es recomendable hacerlo cada año. Que tenga buen día.»</p>
+        <p class="ctx">En todas las entregas de gafas, LC y sol, entregaremos la tarjeta de Audio.</p></div>
+        <div class="sB"><blockquote class="pull">Pablo, como todos los clientes, tiene de regalo una revisión auditiva, para usted y sus familiares. ¿Qué día le viene mejor?</blockquote>
+        <p class="ifno2"><b>Si dice que no:</b> «En otro momento entonces, así completamos su historial. Recuerde que, como la vista, es recomendable hacerlo cada año. Que tenga buen día.»</p></div>
         </div></div>
       </article>
     </div>
