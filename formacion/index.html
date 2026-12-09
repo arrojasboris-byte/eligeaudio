@@ -533,6 +533,11 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 .gpic.half .h1{z-index:1;position:absolute;left:clamp(6px,.8vw,14px);top:clamp(6px,.8vw,14px);width:46%;background:#fff;padding:clamp(4px,.6vw,10px);display:flex;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .gpic.half .h1 img{width:100%;height:auto;max-width:none;max-height:none;mix-blend-mode:normal}
 @media (max-width:980px) and (orientation:portrait){.gpic.half{height:auto;aspect-ratio:1.05}}
+.guiah{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:end}
+.guiah .label{grid-column:1/-1}
+.loop{margin:0;background:var(--red);color:#fff;font-weight:800;letter-spacing:-.02em;font-size:var(--f-item);padding:.4em .8em;line-height:1.1;white-space:nowrap}
+.gcap .back{color:var(--red);font-weight:800;white-space:nowrap}
+@media (max-width:760px){.guiah{grid-template-columns:1fr;row-gap:8px}.loop{justify-self:start;white-space:normal}}
 /* Pie */
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(20px,4vw,64px);border-top:1px solid var(--line);background:#fff}
 .nav{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 0}
@@ -745,6 +750,7 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
       <div class="guiah">
         <p class="label">Tu guía rápida</p>
         <h2>El 1, 2, 3 <em>de los primeros auxilios</em></h2>
+        <p class="loop"><span aria-hidden="true">↺</span> Tras cada paso, vuelve al 1.</p>
       </div>
       <ol class="g3">
         <li>
@@ -753,11 +759,11 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
         </li>
         <li>
           <div class="gpic half"><div class="h1"><img src="/formacion/img/pila.png" alt="Cambio de la pila de un audífono"></div><img class="h2" src="/formacion/img/cargador.jpg" alt="Dos audífonos recargables en su cargador"></div>
-          <div class="gcap"><b>2</b><div><h3>Batería o pila</h3><p>Comprueba que tiene carga.</p></div></div>
+          <div class="gcap"><b>2</b><div><h3>Batería o pila</h3><p>Comprueba que tiene carga. <b class="back">↺ Vuelve al 1.</b></p></div></div>
         </li>
         <li>
           <div class="gpic two"><img src="/formacion/img/tulipa.png" alt="Tulipas"><img src="/formacion/img/filtro_kit.png" alt="Kit de filtros"></div>
-          <div class="gcap"><b>3</b><div><h3>Salida de sonido</h3><p>Limpieza de tulipas y filtros.</p></div></div>
+          <div class="gcap"><b>3</b><div><h3>Salida de sonido</h3><p>Limpieza de tulipas y filtros. <b class="back">↺ Vuelve al 1.</b></p></div></div>
         </li>
       </ol>
     </div>
