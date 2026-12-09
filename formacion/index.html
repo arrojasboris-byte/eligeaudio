@@ -500,6 +500,15 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 .endv>img.main{object-fit:contain;object-position:50% 50%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:980px) and (orientation:portrait){.endv>img.main{object-position:50% 50%}}
+/* ¿Y si no suena? */
+.inner.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,56px);padding:clamp(8px,1.4vh,16px) clamp(16px,3vw,56px) clamp(8px,1.4vh,16px) clamp(8px,1vw,16px)}
+.ask>img{width:100%;height:auto;aspect-ratio:1;max-height:calc(100vh - 150px);object-fit:cover;display:block;justify-self:start;min-height:0}
+.asktxt{display:flex;flex-direction:column;gap:clamp(10px,2.6vh,30px);min-width:0;align-items:flex-start}
+.ask h2{margin:0;font-size:clamp(30px,min(4.6vw,8.6vh),84px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.ask h2 em{font-style:normal;color:var(--red)}
+.askcta{margin:0;background:var(--red);color:#fff;font-weight:800;letter-spacing:-.02em;font-size:var(--f-lead);padding:.5em .9em;line-height:1.1}
+@media (max-width:980px) and (orientation:portrait){.inner.ask{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;padding:10px}.ask>img{aspect-ratio:1.25;object-position:50% 30%}}
+@media (max-height:480px) and (orientation:landscape){.ask h2{font-size:clamp(22px,9vh,40px)}}
 /* Pie */
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(20px,4vw,64px);border-top:1px solid var(--line);background:#fff}
 .nav{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 0}
@@ -694,6 +703,18 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
     </div>
   </section>
 
+  <!-- 4a ¿Y SI NO SUENA? -->
+  <section class="view" id="v-ask" data-label="Primeros auxilios" hidden>
+    <div class="inner ask">
+      <img src="/formacion/img/caso_a.jpg" alt="Luis, cliente, habla con Sergio en el mostrador de la tienda">
+      <div class="asktxt">
+        <p class="label">Primeros auxilios</p>
+        <h2>¿Y si viene tu cliente y <em>no suena su audífono?</em></h2>
+        <p class="askcta">Practica con tu audiólogo.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 4 PRIMEROS AUXILIOS -->
   <section class="view" id="v-aux" data-label="Primeros auxilios" hidden>
     <div class="inner auxin">
@@ -822,10 +843,10 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 
 <script>
 (function(){
-  var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
+  var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), ask: document.getElementById('v-ask'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
   var subs = Array.prototype.slice.call(views.aux.querySelectorAll('.sub'));
   var subtabs = Array.prototype.slice.call(document.querySelectorAll('.subtab'));
-  var seq = [['home'],['cast'],['cuando'],['cuando2'],['caso'],['sim'],['basicos'],['conceptos'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
+  var seq = [['home'],['cast'],['cuando'],['cuando2'],['caso'],['sim'],['basicos'],['conceptos'],['ask'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
   var cur = 0, userSlim = null;
   var pos = document.getElementById('pos'), prev = document.getElementById('prev'), next = document.getElementById('next');
   var abby = document.getElementById('abby'), abbyUrl = null;
@@ -853,7 +874,7 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
       subtabs.forEach(function(t, j){ t.setAttribute('aria-selected', j === s ? 'true' : 'false'); });
       views.aux.classList.add('nosub');
     }
-    var key = (v === 'sim' || v === 'basicos' || v === 'conceptos') ? 'caso' : v === 'gracias' ? 'fin' : v === 'cuando2' ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
+    var key = v === 'ask' ? 'aux' : (v === 'sim' || v === 'basicos' || v === 'conceptos') ? 'caso' : v === 'gracias' ? 'fin' : v === 'cuando2' ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
     var label = views[v].getAttribute('data-label');
     if (v === 'aux') label += ' › ' + subs[s].getAttribute('data-label');
     pos.textContent = label;
