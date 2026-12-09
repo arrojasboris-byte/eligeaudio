@@ -509,6 +509,30 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 .askcta{margin:0;background:var(--red);color:#fff;font-weight:800;letter-spacing:-.02em;font-size:var(--f-lead);padding:.5em .9em;line-height:1.1}
 @media (max-width:980px) and (orientation:portrait){.inner.ask{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;padding:10px}.ask>img{aspect-ratio:1.25;object-position:50% 30%}}
 @media (max-height:480px) and (orientation:landscape){.ask h2{font-size:clamp(22px,9vh,40px)}}
+/* El 1, 2, 3 */
+.inner.guia{justify-content:flex-start;gap:clamp(8px,1.8vh,18px);padding:clamp(8px,1.6vh,18px) clamp(14px,2vw,34px)}
+.guia h2{margin:0;font-size:var(--f-title);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.guiah{display:flex;flex-direction:column;gap:4px}
+.g3{flex:1;min-height:0;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,24px);position:relative}
+.g3 li{display:flex;flex-direction:column;min-height:0;min-width:0;position:relative}
+.g3 li+li::before{content:"→";position:absolute;left:calc(clamp(10px,1.4vw,24px)*-1);width:clamp(10px,1.4vw,24px);top:38%;text-align:center;color:var(--red);font-weight:800;font-size:clamp(14px,1.6vw,26px);line-height:1}
+.gpic{flex:1;min-height:0;background:#f6f6f6;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6%;padding:8%}
+.gpic img{max-width:100%;max-height:100%;min-height:0;min-width:0;object-fit:contain;mix-blend-mode:multiply;flex:0 1 auto}
+.gpic.two img{max-width:44%}
+.gpic.photo{padding:0}
+.gpic.photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 0;mix-blend-mode:normal}
+.gcap{flex:none;display:flex;align-items:stretch;border:1.5px solid var(--red);border-top:0;background:#fff}
+.gcap>b{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(54px,5.4vw,96px);background:var(--red);color:#fff;font-weight:800;font-size:clamp(30px,min(4.4vw,8vh),78px);letter-spacing:-.04em;line-height:1}
+.gcap>div{padding:clamp(8px,1.6vh,18px) clamp(12px,1.3vw,22px);display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:0}
+.gcap h3{margin:0;font-size:var(--f-lead);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.gcap p{margin:0;font-size:var(--f-body);line-height:1.35;color:var(--ink)}
+@media (max-width:980px) and (orientation:portrait){.g3{grid-template-columns:1fr;flex:none}.g3 li+li::before{display:none}.gpic{flex:none;height:22vh}.gpic.photo{height:auto;aspect-ratio:1}}
+@media (max-height:480px) and (orientation:landscape){.gcap>b{font-size:26px;width:44px}.gcap h3{font-size:16px}.gcap p{font-size:12px}.gpic{min-height:90px}}
+.gpic.half{padding:0}
+.gpic.half .h2{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 55%;mix-blend-mode:normal}
+.gpic.half .h1{z-index:1;position:absolute;left:clamp(6px,.8vw,14px);top:clamp(6px,.8vw,14px);width:46%;background:#fff;padding:clamp(4px,.6vw,10px);display:flex;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.gpic.half .h1 img{width:100%;height:auto;max-width:none;max-height:none;mix-blend-mode:normal}
+@media (max-width:980px) and (orientation:portrait){.gpic.half{height:auto;aspect-ratio:1.05}}
 /* Pie */
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(20px,4vw,64px);border-top:1px solid var(--line);background:#fff}
 .nav{border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 0}
@@ -715,6 +739,30 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
     </div>
   </section>
 
+  <!-- 4b EL 1, 2, 3 -->
+  <section class="view" id="v-guia" data-label="Primeros auxilios › El 1, 2, 3" hidden>
+    <div class="inner guia">
+      <div class="guiah">
+        <p class="label">Tu guía rápida</p>
+        <h2>El 1, 2, 3 <em>de los primeros auxilios</em></h2>
+      </div>
+      <ol class="g3">
+        <li>
+          <div class="gpic photo"><img src="/formacion/img/mano_abierta.jpg" alt="Sergio muestra un audífono en la palma de la mano"></div>
+          <div class="gcap"><b>1</b><div><h3>¿Suena?</h3><p>Compruébalo en la palma de la mano.</p></div></div>
+        </li>
+        <li>
+          <div class="gpic half"><div class="h1"><img src="/formacion/img/pila.png" alt="Cambio de la pila de un audífono"></div><img class="h2" src="/formacion/img/cargador.jpg" alt="Dos audífonos recargables en su cargador"></div>
+          <div class="gcap"><b>2</b><div><h3>Batería o pila</h3><p>Comprueba que tiene carga.</p></div></div>
+        </li>
+        <li>
+          <div class="gpic two"><img src="/formacion/img/tulipa.png" alt="Tulipas"><img src="/formacion/img/filtro_kit.png" alt="Kit de filtros"></div>
+          <div class="gcap"><b>3</b><div><h3>Salida de sonido</h3><p>Limpieza de tulipas y filtros.</p></div></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- 4 PRIMEROS AUXILIOS -->
   <section class="view" id="v-aux" data-label="Primeros auxilios" hidden>
     <div class="inner auxin">
@@ -843,10 +891,10 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 
 <script>
 (function(){
-  var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), ask: document.getElementById('v-ask'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
+  var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), ask: document.getElementById('v-ask'), guia: document.getElementById('v-guia'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
   var subs = Array.prototype.slice.call(views.aux.querySelectorAll('.sub'));
   var subtabs = Array.prototype.slice.call(document.querySelectorAll('.subtab'));
-  var seq = [['home'],['cast'],['cuando'],['cuando2'],['caso'],['sim'],['basicos'],['conceptos'],['ask'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
+  var seq = [['home'],['cast'],['cuando'],['cuando2'],['caso'],['sim'],['basicos'],['conceptos'],['ask'],['guia'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
   var cur = 0, userSlim = null;
   var pos = document.getElementById('pos'), prev = document.getElementById('prev'), next = document.getElementById('next');
   var abby = document.getElementById('abby'), abbyUrl = null;
@@ -874,7 +922,7 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
       subtabs.forEach(function(t, j){ t.setAttribute('aria-selected', j === s ? 'true' : 'false'); });
       views.aux.classList.add('nosub');
     }
-    var key = v === 'ask' ? 'aux' : (v === 'sim' || v === 'basicos' || v === 'conceptos') ? 'caso' : v === 'gracias' ? 'fin' : v === 'cuando2' ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
+    var key = (v === 'ask' || v === 'guia') ? 'aux' : (v === 'sim' || v === 'basicos' || v === 'conceptos') ? 'caso' : v === 'gracias' ? 'fin' : v === 'cuando2' ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
     var label = views[v].getAttribute('data-label');
     if (v === 'aux') label += ' › ' + subs[s].getAttribute('data-label');
     pos.textContent = label;
