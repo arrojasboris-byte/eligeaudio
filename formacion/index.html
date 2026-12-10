@@ -139,12 +139,13 @@ body.sim-big .inner.simmag{grid-template-columns:1fr}
 @media (max-width:980px) and (orientation:portrait){.inner.acceso{grid-template-columns:1fr;grid-template-rows:auto}.acceso>img{height:auto;max-height:46vh}}
 /* v2 · Acceso a pantalla completa: la imagen ocupa todo y los datos van en un recuadro sobre ella */
 #v-acceso{padding:52px 0 0}
-#v-acceso .inner.acceso{display:block;position:relative;border:0;padding:0;overflow:hidden;background:#1b2230}
-#v-acceso .acceso>img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:100% 50%;border-radius:0}
-#v-acceso .accbox{position:absolute;right:clamp(20px,4vw,72px);top:50%;transform:translateY(-50%);width:clamp(280px,28vw,460px);background:#fff;border:0;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:clamp(18px,3.4vh,36px) clamp(18px,2vw,32px)}
+#v-acceso .inner.acceso{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(20px,4vw,80px);position:relative;border:0;padding:clamp(10px,2vh,24px) clamp(20px,4vw,72px);overflow:hidden;background:#1b2230 url(/formacion/img/acceso_bg.png) 0 0/100% 100% no-repeat}
+#v-acceso .acc-core{position:static;flex:0 1 auto;min-width:0;width:auto;height:auto;max-width:calc(100% - clamp(280px,28vw,460px) - clamp(20px,4vw,80px));max-height:100%;object-fit:contain;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 78%,transparent 100%)}
+#v-acceso .acc-btn{position:absolute;top:clamp(8px,1.6vh,16px);right:clamp(12px,1.6vw,24px);height:clamp(36px,6vh,56px);width:auto}
+#v-acceso .accbox{position:static;transform:none;flex:0 0 auto;width:clamp(280px,28vw,460px);background:#fff;border:0;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:clamp(18px,3.4vh,36px) clamp(18px,2vw,32px)}
 #v-acceso .accbox h2{font-size:clamp(28px,min(2.8vw,5.2vh),46px)}
 #v-acceso .accbox dd{font-size:clamp(20px,min(1.9vw,3.6vh),30px)}
-@media (max-width:980px) and (orientation:portrait){#v-acceso .acceso>img{position:static;height:auto}#v-acceso .accbox{position:static;transform:none;width:auto;margin:14px}}
+@media (max-width:980px) and (orientation:portrait){#v-acceso .inner.acceso{flex-direction:column}#v-acceso .acc-core{max-width:100%;max-height:50%}#v-acceso .accbox{width:auto}}
 /* Simulador: la plataforma a pantalla completa, sin marcos */
 #v-sim{padding:52px 0 0}
 #v-sim .inner.simmag{border:0;padding:0!important;gap:0}
@@ -746,7 +747,8 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
   <!-- 2a bis ACCESO A ABBY -->
   <section class="view" id="v-acceso" data-label="Vamos al lío: acceso a Abby" hidden>
     <div class="inner acceso">
-      <img src="/formacion/img/acceso_full.jpg" alt="Pantalla de acceso de Abby: nombre, centro y contraseña, y el botón Conectar">
+      <img class="acc-btn" src="/formacion/img/acceso_btn.png" alt="">
+      <img class="acc-core" src="/formacion/img/acceso_core.jpg" alt="Pantalla de acceso de Abby: nombre, centro y contraseña, y el botón Conectar">
       <aside class="accbox" aria-label="Datos de acceso">
         <p class="label">Entra en Abby</p>
         <h2>Datos de <em>acceso</em></h2>
