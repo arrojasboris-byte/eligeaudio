@@ -123,6 +123,25 @@ body.sim-big .inner.simmag{grid-template-columns:1fr}
 .casotxt .answer{border:0;padding:0;font-size:clamp(15px,min(1.4vw,2.6vh),22px);font-weight:700;color:var(--red)}
 .inner.simmag{grid-template-columns:1fr!important;padding:clamp(6px,1vh,12px) clamp(6px,.8vw,12px)!important}
 @media (max-width:980px) and (orientation:portrait){.inner.caso{grid-template-columns:1fr;grid-template-rows:auto}.caso>img{height:44vh}}
+/* Acceso a Abby: imagen y datos en un cuadro lateral */
+.inner.acceso{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(260px,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(16px,2.4vw,40px);align-items:center;padding:clamp(10px,2vh,24px) clamp(14px,2.4vw,40px)}
+.acceso>img{width:100%;height:100%;max-height:calc(100vh - 170px);object-fit:contain;display:block;min-height:0;border-radius:12px}
+.accbox{border:1.5px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(20,22,26,.08);padding:clamp(16px,3vh,32px) clamp(16px,1.8vw,28px);display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
+.accbox h2{margin:0;font-size:clamp(24px,min(2.4vw,4.4vh),40px);line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.accbox h2 em{font-style:normal;color:var(--red)}
+.accbox dl{margin:0;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px)}
+.accbox dl>div{border-top:1px solid var(--line);padding-top:clamp(8px,1.6vh,14px)}
+.accbox dt{font-size:clamp(11px,min(.85vw,1.6vh),13px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.accbox dd{margin:4px 0 0;font-size:clamp(18px,min(1.7vw,3.2vh),28px);font-weight:700;color:var(--ink)}
+.accbox dd.pw{color:var(--red);letter-spacing:.02em}
+.accgo{margin:0;font-size:clamp(14px,min(1.1vw,2.1vh),18px);color:var(--ink2)}
+.accgo b{color:var(--red)}
+@media (max-width:980px) and (orientation:portrait){.inner.acceso{grid-template-columns:1fr;grid-template-rows:auto}.acceso>img{height:auto;max-height:46vh}}
+/* Simulador: la plataforma a pantalla completa, sin marcos */
+#v-sim{padding:52px 0 0}
+#v-sim .inner.simmag{border:0;padding:0!important;gap:0}
+#v-sim .tablet{background:none;border-radius:0;padding:0;box-shadow:none}
+#v-sim .screen{border-radius:0}
 /* Cuándo hablar de Audio */
 .spread{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .spread{gap:clamp(18px,3vw,44px)!important}
@@ -716,6 +735,23 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
     </div>
   </section>
 
+  <!-- 2a bis ACCESO A ABBY -->
+  <section class="view" id="v-acceso" data-label="Vamos al lío: acceso a Abby" hidden>
+    <div class="inner acceso">
+      <img src="/formacion/img/acceso.jpg" alt="Pantalla de acceso de Abby: nombre, centro y contraseña, y el botón Conectar">
+      <aside class="accbox" aria-label="Datos de acceso">
+        <p class="label">Entra en Abby</p>
+        <h2>Datos de <em>acceso</em></h2>
+        <dl>
+          <div><dt>Nombre</dt><dd>ej. Ary</dd></div>
+          <div><dt>Centro</dt><dd>ej. 4XXX</dd></div>
+          <div><dt>Contraseña</dt><dd class="pw">AfflelouAbb26</dd></div>
+        </dl>
+        <p class="accgo">Y pulsa <b>Conectar →</b></p>
+      </aside>
+    </div>
+  </section>
+
   <!-- LLAMADA DE ADAPTACIÓN -->
   <!-- 2b SIMULADOR -->
   <section class="view" id="v-sim" data-label="Vamos al lío: simulador" hidden>
@@ -985,10 +1021,10 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
 
 <script>
 (function(){
-  var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), llamada: document.getElementById('v-llamada'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), ask: document.getElementById('v-ask'), guia: document.getElementById('v-guia'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
+  var views = { home: document.getElementById('v-home'), cast: document.getElementById('v-cast'), caso: document.getElementById('v-caso'), acceso: document.getElementById('v-acceso'), llamada: document.getElementById('v-llamada'), sim: document.getElementById('v-sim'), basicos: document.getElementById('v-basicos'), conceptos: document.getElementById('v-conceptos'), cuando: document.getElementById('v-cuando'), cuando2: document.getElementById('v-cuando2'), ask: document.getElementById('v-ask'), guia: document.getElementById('v-guia'), aux: document.getElementById('v-aux'), fin: document.getElementById('v-fin'), gracias: document.getElementById('v-gracias') };
   var subs = Array.prototype.slice.call(views.aux.querySelectorAll('.sub'));
   var subtabs = Array.prototype.slice.call(document.querySelectorAll('.subtab'));
-  var seq = [['home'],['cast'],['cuando'],['cuando2'],['llamada'],['caso'],['sim'],['basicos'],['conceptos'],['ask'],['guia'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
+  var seq = [['home'],['cast'],['cuando'],['cuando2'],['llamada'],['caso'],['acceso'],['sim'],['basicos'],['conceptos'],['ask'],['guia'],['aux',0],['aux',1],['aux',2],['aux',3],['aux',4],['fin'],['gracias']];
   var cur = 0, userSlim = null;
   var pos = document.getElementById('pos'), prev = document.getElementById('prev'), next = document.getElementById('next');
   var abby = document.getElementById('abby'), abbyUrl = null;
@@ -1016,7 +1052,7 @@ em,i,.pull,.ask,.verdict,.bigline,.q p,.qrbox b{font-style:normal!important;font
       subtabs.forEach(function(t, j){ t.setAttribute('aria-selected', j === s ? 'true' : 'false'); });
       views.aux.classList.add('nosub');
     }
-    var key = (v === 'ask' || v === 'guia') ? 'aux' : (v === 'sim' || v === 'basicos' || v === 'conceptos') ? 'caso' : v === 'gracias' ? 'fin' : (v === 'cuando2' || v === 'llamada') ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
+    var key = (v === 'ask' || v === 'guia') ? 'aux' : (v === 'acceso' || v === 'sim' || v === 'basicos' || v === 'conceptos') ? 'caso' : v === 'gracias' ? 'fin' : (v === 'cuando2' || v === 'llamada') ? 'cuando' : v; document.querySelectorAll('.mod').forEach(function(m){ m.setAttribute('aria-current', m.getAttribute('data-view') === key ? 'true' : 'false'); });
     var label = views[v].getAttribute('data-label');
     if (v === 'aux') label += ' › ' + subs[s].getAttribute('data-label');
     pos.textContent = label;
